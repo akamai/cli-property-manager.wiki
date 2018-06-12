@@ -15,21 +15,52 @@ A: The PD CLI allows you promote from a lower environment to the next one as man
 
 Q: Can you talk more about how I parametrize attributes in my environment so I can add more environment specific variables that are applicable to my pipeline? 
 
-A: Since a picture is worth a thousand words, let's demonstrate this. Assume you have 2 attributes that are different across your environments- hostnames (which are env specific by default) and Caching Option (which you want to parametrize). In order to use Caching Option as a variable across your different environments, you will need to do the following:
+A: Lets use an example to demonstrate this. Assume you have 2 attributes that are different across your environments- hostnames (which are env specific by default) and Caching Option (which you want to parametrize). In order to use Caching Option as a variable across your different environments, you will need to do the following:
 
 Parametrize Caching Option in your templates snippet file (in this case main.json)
 Before: 
-![](https://imagebin.ca/v/453BFfkFUCzB)
+## {
+## "name": "caching"
+## "options": {
+##            "behavior": "NO_STORE"
+##            }
+## },
 
 After:
-![](https://imagebin.ca/v/453BUyGOISRN)
+{
+"name": "caching"
+"options": {
+           "behavior": "${env.cachestore}"
+           }
+},
 
 Add it as an attribute inside your environments/VariableDefinitions.json file and set it to null
-![](https://imagebin.ca/v/453BftmCsJtJ)
+"definitions": {
+        "cpCode": {
+            "type": "cpCode",
+            "default": 585931
+        },
+        "originHostname": {
+            "type": "hostname",
+            "default": null
+        },
+        "cachestore": {
+            "type": "cachestore",
+            "default": "null"
+        }
+    }
 
 Add it to your individual environment specific Variables.json files and set the individual values there
 In this case, for the dev environment:
-![](https://imagebin.ca/v/453Ce9mHCq5B)
+{
+"cpCode": null,
+"originHostname": "www.example.com",
+"cachestore" "Cache"
+}
 
 In this case, for the qa environment:
-![](https://imagebin.ca/v/453CUAKxXA4w)
+{
+"cpCode": null,
+"originHostname": "www.example.com",
+"cachestore" "NO_STORE"
+}
