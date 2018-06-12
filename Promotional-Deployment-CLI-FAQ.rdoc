@@ -19,12 +19,12 @@ A: Lets use an example to demonstrate this. Assume you have 2 attributes that ar
 
 Parametrize Caching Option in your templates snippet file (in this case main.json)
 Before: 
-**{**
-**"name": "caching"**
-**"options": {**
-           **"behavior": "NO_STORE"**
-           **}**
-**},**
+{
+"name": "caching"
+"options": {
+           "behavior": "NO_STORE"
+           }
+},
 
 After:
 {
@@ -35,32 +35,32 @@ After:
 },
 
 Add it as an attribute inside your environments/VariableDefinitions.json file and set it to null
-**"definitions": {**
-        **"cpCode": {**
-            **"type": "cpCode",**
-            **"default": 585931**
-        **},**
-        **"originHostname": {**
-            **"type": "hostname",**
-            **"default": null**
-        **},**
-        **"cachestore": {**
-            **"type": "cachestore",**
-            **"default": "null"**
-        **}**
-    **}**
+"definitions": {
+        "cpCode": {
+            "type": "cpCode",
+            "default": 585931
+        },
+        "originHostname": {
+            "type": "hostname",
+            "default": null
+        },
+        "cachestore": {
+            "type": "cachestore",
+            "default": "null"
+        }
+    }
 
 Add it to your individual environment specific Variables.json files and set the individual values there
 In this case, for the dev environment:
-**{**
-**"cpCode": null,**
-**"originHostname": "www.example.com",**
-**"cachestore" "Cache"**
-**}**
+{
+"cpCode": null,
+"originHostname": "www.example.com",
+"cachestore" "Cache"
+}
 
 In this case, for the qa environment:
-**{**
-**"cpCode": null,**
-**"originHostname": "www.example.com",**
-**"cachestore" "NO_STORE"**
-**}**
+{
+"cpCode": null,
+"originHostname": "www.example.com",
+"cachestore" "NO_STORE"
+}
