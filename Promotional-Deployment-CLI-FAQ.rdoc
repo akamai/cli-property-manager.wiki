@@ -19,13 +19,12 @@ A: Lets use an example to demonstrate this. Assume you have 2 attributes that ar
 
 Parametrize Caching Option in your templates snippet file (in this case main.json)
 Before: 
-
-{ 
-“name”: “caching” 
-“options”: {
-           "behavior": "NO_STORE"
-           }
-},
+ { 
+ “name”: “caching” 
+ “options”: {
+            "behavior": "NO_STORE"
+            }
+ },
 
 After:
 {
