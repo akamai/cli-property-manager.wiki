@@ -27,12 +27,12 @@ Before:
 **},**
 
 After:
-**{**
-**"name": "caching"**
-**"options": {**
-           **"behavior": "${env.cachestore}"**
-           **}**
-**},**
+{
+"name": "caching"
+"options": {
+           "behavior": "${env.cachestore}"
+           }
+},
 
 Add it as an attribute inside your environments/VariableDefinitions.json file and set it to null
 **"definitions": {**
